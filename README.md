@@ -7,7 +7,7 @@ A full-stack job and internship portal built as a capstone project. It supports 
 ## Application Preview
 
 ### Homepage
-![Launchpad Homepage](docs/screenshots/home.png)
+![Launchpad Homepage](docs/screenshots/homepage.png)
 
 ### Candidate Dashboard
 ![Candidate Dashboard](docs/screenshots/candidate-dashboard.png)
