@@ -4,6 +4,23 @@ A full-stack job and internship portal built as a capstone project. It supports 
 
 > **Project scope:** This is a demonstrable academic application, not a production recruitment service. Use fictional/demo data only. Never upload real identity documents or sensitive personal information.
 
+## Application Preview
+
+### Homepage
+![Launchpad Homepage](docs/screenshots/home.png)
+
+### Candidate Dashboard
+![Candidate Dashboard](docs/screenshots/candidate-dashboard.png)
+
+### Recruiter Dashboard
+![Recruiter Dashboard](docs/screenshots/recruiter-dashboard.png)
+
+### Admin Dashboard
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+
+### Job Reports Management
+![Job Reports](docs/screenshots/job-reports.png)
+
 ## 1. Features
 
 ### Candidate
