@@ -244,7 +244,3 @@ The Vite production output is generated in `client/dist`.
 ## 12. API reference
 
 See [`docs/API_ENDPOINTS.md`](docs/API_ENDPOINTS.md) for the endpoint list, [`docs/Launchpad.postman_collection.json`](docs/Launchpad.postman_collection.json) for API testing, [`docs/CLASS_REFERENCE_GUIDE.md`](docs/CLASS_REFERENCE_GUIDE.md) for a map from your class code to this project, and [`docs/UPGRADE_NOTES.md`](docs/UPGRADE_NOTES.md) for safely applying updates to an existing local setup.
-
----
-
-**Capstone reminder:** Be prepared to explain the Mongoose models, JWT middleware, backend role/ownership checks, the application workflow, and at least three API endpoints during your viva. Review the code rather than submitting it without understanding it.
