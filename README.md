@@ -250,13 +250,54 @@ npm run build
 
 The Vite production output is generated in `client/dist`.
 
-## 11. Deployment outline
-
-- **MongoDB Atlas:** create a database user and database; configure allowed network access.
-- **Backend (Render/Railway):** set the root directory to `server`, build/install command to `npm install`, start command to `npm start`, and add `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL` and `NODE_ENV=production` environment variables.
-- **Frontend (Netlify/Vercel):** set the root directory to `client`, build command to `npm run build`, publish directory to `dist`, and set `VITE_API_URL` to the deployed backend URL followed by `/api`.
-- Add a single-page-app rewrite so all frontend routes serve `index.html`.
-- Set up persistent object storage for uploaded resumes before relying on uploads in production.
+## 11. Deployment details
+ 
+The project is deployed as three separate pieces: a static frontend on Netlify, a Node/Express API on a backend host, and a MongoDB Atlas database.
+ 
+**Live frontend:** https://heartfelt-gelato-37ffa5.netlify.app
+ 
+### Database — MongoDB Atlas
+1. Create a cluster, a database and a database user.
+2. Under **Network Access**, allow the backend host to connect (for hosted backends without a fixed IP, `0.0.0.0/0` is commonly used; keep the database password strong).
+3. Copy the connection string and use it as `MONGODB_URI` in the backend environment variables.
+ 
+### Backend — Express API (Render)
+Deployed as a **Web Service** on Render, connected to this GitHub repository.
+ 
+- **Language/runtime:** Node
+- **Root directory:** `server`
+- **Build command:** `npm install`
+- **Start command:** `npm start`
+- **Environment variables:**
+ 
+| Variable | Value |
+|---|---|
+| `NODE_ENV` | `production` |
+| `MONGODB_URI` | MongoDB Atlas connection string |
+| `JWT_SECRET` | Long, random private secret |
+| `JWT_EXPIRES_IN` | `7d` |
+| `CLIENT_URL` | `https://heartfelt-gelato-37ffa5.netlify.app` (no trailing slash) |
+ 
+- After deploying, check that `https://launchpad-job-internship-portal.onrender.com/api/health` responds.
+- Optionally run `npm run seed:demo --prefix server` once against the production database to create the demo accounts and sample jobs.
+ 
+### Frontend — Netlify
+- **Base/root directory:** `client`
+- **Build command:** `npm run build`
+- **Publish directory:** `client/dist` (shown as `dist` when the base directory is `client`)
+- **Environment variable:** `VITE_API_URL` = `https://launchpad-job-internship-portal.onrender.com/api`
+- **SPA routing:** `client/public/_redirects` contains `/* /index.html 200`, so React Router routes such as `/jobs` or `/login` work on refresh.
+- `VITE_API_URL` is read at build time, so **redeploy the site after changing it**.
+ 
+### Connecting the pieces
+1. The frontend sends API requests to `VITE_API_URL`.
+2. The backend only accepts requests from the origin(s) listed in `CLIENT_URL` (CORS). If the live site shows network/CORS errors, check that this matches the Netlify URL exactly.
+3. The backend connects to MongoDB Atlas using `MONGODB_URI`.
+ 
+### Known deployment limitations
+- **Resume uploads:** PDFs are stored on the backend's local filesystem. Render's free web services use an ephemeral filesystem, so uploaded resumes can disappear after a restart or redeploy. Use persistent storage (Cloudinary or S3-compatible) before real use.
+- **Cold starts:** on Render's free tier the web service spins down after a period of inactivity, so the first request after a break (including login) can take up to a minute.
+- **Demo data:** the demo accounts in Section 6 use a public password. Change or remove them on any public instance, and use fictional data only.
 
 ## 12. API reference
 
